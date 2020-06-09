@@ -1,6 +1,8 @@
-# Checkboxes
-## Multi-select check boxes
-To bind checkboxes where multiple selection can be made is not trivial in Razor.  In this use-case I needed to populate a list of check boxes with an enumerated list, then select the onese saved upon load and get the nexly selected ones bac in a POST.
+# Basic Usage
+Insert content here on how to bind to a single checkbox when the use-case presents.  
+# Advanced
+## Use-Case
+Given an enum I want to populate a list of choices and bind those to a list of checkboxes.  I also want to make sure when loading the list I select all the checkboxes that apply for that record.    
 ### Enumeration
 Below is the enumeration I want to display.
 ```c#
