@@ -4,6 +4,7 @@ Make a public property to hold the uploaded file. You will need to include the A
 using Microsoft.AspNetCore.Http; 
 ```
 ```c#
+[BindProperty]
 public IFormFile ScreenShotPhoto { get; set; }
 
 // Used to get the full path for storing the uploaded photos.  
@@ -47,4 +48,16 @@ public IActionResult OnPost()
    return Page();
 }
 ```
-
+## CSHTML
+Now that we have the back end ready, the front end is very straightforward.  
+```cshtml
+<div class="form-group row spacer-top">
+   <label asp-for="ScreenShotPhoto" class="col-sm-2 col-form-label"></label>
+   <div class="col-sm-10">
+      <div class="custom-file">
+         <input asp-for="ScreenShotPhoto" class="custom-file-input form-control" />
+         <label class="custom-file-label">Click here to change photo</label>
+      </div>
+   </div>
+<div>
+```
