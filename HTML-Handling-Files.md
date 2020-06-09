@@ -1,3 +1,4 @@
+# File uploads
 ## PageModel
 Make a public property to hold the uploaded file. You will need to include the AspNetCore.Http class. 
 ```c#
@@ -72,3 +73,19 @@ Now that we have the back end ready, the front end is very straightforward.  Be 
    </div>
 <div>
 ```
+# Retrieve File for Display
+What goes up must come down.  So once a file is uploaded an associated with a record then we must be able to read the record and display the file.  First, we need to figure out the file path.
+```cshtml
+@{
+    ViewData["Title"] = "Edit";
+    var pageHeader = Model.Item.Id > 0 ? "Edit Catalog Item" : "Create Catalog Item";
+    var screenShotPath = "~/images/" + (Model.Item.ScreenShotPath ?? "noimage.png");
+}
+```
+Next, you will need to place the image somewhere on the page.  
+```cshtml
+<div class="form-group row col-sm-4 offset-4">
+   <img class="imageThumbnail" src="@screenShotPath" asp-append-version="true" />
+</div>
+```
+
