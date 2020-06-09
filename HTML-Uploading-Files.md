@@ -10,6 +10,14 @@ public IFormFile ScreenShotPhoto { get; set; }
 // Used to get the full path for storing the uploaded photos.  
 private readonly IWebHostEnvironment webHostEnvironment;
 ```
+Need to change the ctor to add a parameter for webHostEnvironment.
+```c#
+public editModel(IItemRepository itemRepository, IWebHostEnvironment webHostEnvironment)
+{
+   this.itemRepository = itemRepository;
+   this.webHostEnvironment = webHostEnvironment;
+}
+```
 We will need a way to upload the file.  So, we need a helper method.  
 ```c#
 private string ProcessUploadedFile(IFormFile file)
