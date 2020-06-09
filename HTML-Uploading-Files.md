@@ -49,7 +49,10 @@ public IActionResult OnPost()
 }
 ```
 ## CSHTML
-Now that we have the back end ready, the front end is very straightforward.  
+Now that we have the back end ready, the front end is very straightforward.  Be sure to include an encryption type in the form tag, it should look like the following. 
+```cshtml
+<form method="post" class="mt-3" enctype="multipart/form-data">
+```
 ```cshtml
 <div class="form-group row spacer-top">
    <label asp-for="ScreenShotPhoto" class="col-sm-2 col-form-label"></label>
